@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contribution Update - May</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #0f1f14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    padding: 24px;
+  }
+
+  .card {
+    background: #162a1c;
+    border: 1px solid #2a4a32;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Top stripe */
+  .stripe {
+    height: 5px;
+    background: linear-gradient(90deg, #c9a84c, #e8c96e, #c9a84c);
+  }
+
+  .card-inner {
+    padding: 36px 32px 32px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .leaf {
+    width: 28px;
+    height: 28px;
+  }
+
+  .month-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c9a84c;
+  }
+
+  .divider-v {
+    width: 1px;
+    height: 14px;
+    background: #2a4a32;
+  }
+
+  .update-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5a8a62;
+  }
+
+  /* Hero balance */
+  .balance-block {
+    margin-bottom: 32px;
+  }
+
+  .balance-caption {
+    font-size: 12px;
+    color: #5a8a62;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .balance-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px;
+    color: #e8c96e;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .balance-currency {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: #c9a84c;
+    vertical-align: super;
+    margin-right: 4px;
+  }
+
+  /* Contribution row */
+  .contribution-row {
+    background: #1e3826;
+    border: 1px solid #2a4a32;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .contrib-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .contrib-label {
+    font-size: 11px;
+    color: #5a8a62;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .contrib-month {
+    font-size: 15px;
+    color: #a8d4ae;
+    font-weight: 500;
+  }
+
+  .contrib-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: #d4f0d8;
+  }
+
+  .contrib-currency-small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #5a8a62;
+    margin-right: 2px;
+  }
+
+  /* Arrow up icon */
+  .up-badge {
+    width: 36px;
+    height: 36px;
+    background: rgba(100, 200, 110, 0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .up-arrow {
+    width: 16px;
+    height: 16px;
+    border-top: 2px solid #64c86e;
+    border-right: 2px solid #64c86e;
+    transform: rotate(-45deg) translate(2px, 2px);
+  }
+
+  /* Thank you */
+  .thank-you {
+    text-align: center;
+    padding-top: 4px;
+    padding-bottom: 8px;
+  }
+
+  .thank-you-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #a8d4ae;
+    margin-bottom: 6px;
+  }
+
+  .thank-you-sub {
+    font-size: 12px;
+    color: #3d6644;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  /* Bottom rule */
+  .bottom-rule {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #1e3826;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #2a4a32;
+  }
+
+  .dot.gold {
+    background: #c9a84c;
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Counter animation */
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .balance-amount {
+    animation: countUp 0.7s ease-out 0.2s both;
+  }
+
+  .contribution-row {
+    animation: countUp 0.7s ease-out 0.4s both;
+  }
+
+  .thank-you {
+    animation: countUp 0.7s ease-out 0.6s both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="stripe"></div>
+  <div class="card-inner">
+
+    <div class="eyebrow">
+      <!-- Leaf SVG -->
+      <svg class="leaf" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 4C14 4 6 8 6 16C6 20.4183 9.58172 24 14 24C18.4183 24 22 20.4183 22 16C22 8 14 4 14 4Z" fill="#2a6632"/>
+        <path d="M14 4C14 4 6 8 6 16" stroke="#64c86e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="14" y1="14" x2="14" y2="24" stroke="#3d8844" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <span class="month-label">May 2025</span>
+      <div class="divider-v"></div>
+      <span class="update-label">Contributions Update</span>
+    </div>
+
+    <div class="balance-block">
+      <div class="balance-caption">New Balance</div>
+      <div class="balance-amount">
+        <span class="balance-currency">KSh</span>3,100
+      </div>
+    </div>
+
+    <div class="contribution-row">
+      <div class="contrib-left">
+        <span class="contrib-label">This Month</span>
+        <span class="contrib-month">May Contribution</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="contrib-amount">
+          <span class="contrib-currency-small">KSh</span>300
+        </div>
+        <div class="up-badge"><div class="up-arrow"></div></div>
+      </div>
+    </div>
+
+    <div class="thank-you">
+      <div class="thank-you-text">Thank you all.</div>
+      <div class="thank-you-sub">Your commitment keeps us growing together</div>
+    </div>
+
+    <div class="bottom-rule">
+      <div class="dot"></div>
+      <div class="dot gold"></div>
+      <div class="dot"></div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
